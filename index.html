@@ -44,20 +44,18 @@
       <button type="button" class="tablinks" data-tab="convertTab">تبدیل واحد</button>
       <button type="button" class="tablinks" data-tab="percentTab">درصدگیری و محاسبات</button>
       <button type="button" class="tablinks" data-tab="videoTab">استودیوی ویدئو</button>
-      <button type="button" class="tablinks" data-tab="aiTab">ابزارهای هوشمند</button>
       <button type="button" class="tablinks" data-tab="foodTab">مهندسی غذا</button>
-      <button type="button" class="tablinks" data-tab="filesTab">فایل و PDF</button>
     </div>
 
 
     <!-- داشبورد خانه -->
     <section id="homeTab" class="tabcontent dashboard-home">
       <div class="dashboard-welcome">
-        <div><span class="eyebrow">میزکار شخصی شما</span><h2>به ابزار چندمنظوره خوش آمدید</h2><p>ابزار موردنیازتان را سریع پیدا کنید و از همان‌جا کار را ادامه دهید.</p></div>
+        <div><span class="eyebrow">میزکار شخصی شما</span><h2>به ابزار چندمنظوره خوش آمدید</h2><p>ابزار موردنیازتان را انتخاب کنید و مراحل کار را به‌سادگی پیش ببرید.</p></div>
         <div class="welcome-mark" aria-hidden="true">✦</div>
       </div>
       <div class="dashboard-stats">
-        <div class="stat-card"><span class="stat-icon">▦</span><div><strong>۱۲ بخش</strong><small>مجموعه ابزارها</small></div></div>
+        <div class="stat-card"><span class="stat-icon">▦</span><div><strong>۱۰ بخش</strong><small>مجموعه ابزارها</small></div></div>
         <div class="stat-card"><span class="stat-icon">⌁</span><div><strong>چندمنظوره</strong><small>تصویر، فایل و محاسبات</small></div></div>
         <div class="stat-card"><span class="stat-icon">◈</span><div><strong>فارسی</strong><small>رابط کاربری راست‌چین</small></div></div>
       </div>
@@ -72,10 +70,17 @@
         <button type="button" class="tablinks dashboard-tool-card" data-tab="convertTab"><span class="tool-card-icon teal">⇄</span><span class="tool-card-copy"><strong>تبدیل واحد</strong><small>تبدیل سریع واحدهای مختلف</small></span><span class="card-arrow">←</span></button>
         <button type="button" class="tablinks dashboard-tool-card" data-tab="percentTab"><span class="tool-card-icon amber">％</span><span class="tool-card-copy"><strong>محاسبات و درصد</strong><small>درصد، تخفیف و ماشین‌حساب</small></span><span class="card-arrow">←</span></button>
         <button type="button" class="tablinks dashboard-tool-card" data-tab="videoTab"><span class="tool-card-icon violet">▶</span><span class="tool-card-copy"><strong>استودیوی ویدئو</strong><small>برش، تنظیم و ادغام کلیپ</small></span><span class="card-arrow">←</span></button>
-        <button type="button" class="tablinks dashboard-tool-card" data-tab="aiTab"><span class="tool-card-icon pink">✧</span><span class="tool-card-copy"><strong>ابزارهای هوشمند</strong><small>OCR و پردازش رسانه</small></span><span class="card-arrow">←</span></button>
         <button type="button" class="tablinks dashboard-tool-card" data-tab="foodTab"><span class="tool-card-icon teal">⚗</span><span class="tool-card-copy"><strong>مهندسی غذا</strong><small>رطوبت، بریکس و موازنه جرم</small></span><span class="card-arrow">←</span></button>
-        <button type="button" class="tablinks dashboard-tool-card" data-tab="filesTab"><span class="tool-card-icon blue">▤</span><span class="tool-card-copy"><strong>فایل و PDF</strong><small>تبدیل تصویر و مدیریت PDF</small></span><span class="card-arrow">←</span></button>
       </div>
+      <section class="usage-guide" aria-labelledby="usageGuideTitle">
+        <div class="guide-heading"><span class="guide-symbol">?</span><div><h3 id="usageGuideTitle">راهنمای استفاده</h3><p>برای شروع، ابزار مناسب را انتخاب کنید و مراحل زیر را دنبال کنید.</p></div></div>
+        <div class="guide-steps">
+          <article><strong>۱. انتخاب ابزار</strong><p>از منوی کنار صفحه یا کارت‌های دسترسی سریع، ابزار موردنظر را باز کنید.</p></article>
+          <article><strong>۲. وارد کردن اطلاعات</strong><p>متن، عدد یا فایل موردنیاز را در کادرهای مشخص‌شده وارد یا انتخاب کنید.</p></article>
+          <article><strong>۳. اجرا و دریافت نتیجه</strong><p>روی دکمه محاسبه، ساخت یا پردازش بزنید؛ سپس نتیجه را بررسی و در صورت نیاز ذخیره کنید.</p></article>
+          <article><strong>نکته مهم</strong><p>برای اسکن دوربینی و برخی قابلیت‌های مرورگر، دسترسی دوربین و اتصال امن HTTPS لازم است.</p></article>
+        </div>
+      </section>
       <div class="dashboard-note"><span>ⓘ</span><p>فایل‌های تصویری و محاسبات تا حد امکان در مرورگر دستگاه شما پردازش می‌شوند.</p></div>
     </section>
 
@@ -414,27 +419,6 @@
       <p class="tool-hint">تدوین در مرورگر با FFmpeg.wasm انجام می‌شود. در برخی گوشی‌ها، به‌ویژه هنگام GIF یا فایل‌های بزرگ، محدودیت حافظه ممکن است مانع پردازش شود. برای ادغام مطمئن‌تر، کلیپ‌ها بهتر است وضوح و کدک یکسان داشته باشند.</p>
     </div>
 
-    <!-- ابزارهای هوشمند -->
-    <div id="aiTab" class="tabcontent utility-tab">
-      <h3>ابزارهای هوشمند عکس و ویدئو</h3>
-      <section class="tool-panel">
-        <h4>تشخیص متن از تصویر (OCR)</h4><p class="tool-hint">پردازش با موتور Tesseract در مرورگر؛ برای فارسی و انگلیسی.</p>
-        <input id="ocrImage" type="file" accept="image/*"><select id="ocrLanguage"><option value="fas">فارسی</option><option value="eng">انگلیسی</option><option value="fas+eng">فارسی و انگلیسی</option></select>
-        <button id="ocrRunBtn" type="button">استخراج متن تصویر</button><progress id="ocrProgress" max="100" value="0"></progress><textarea id="ocrResult" placeholder="متن شناسایی‌شده اینجا نمایش داده می‌شود"></textarea><button id="ocrCopyBtn" class="secondary-btn" type="button">کپی متن</button>
-      </section>
-      <section class="tool-panel">
-        <h4>زیرنویس و رونویسی هوشمند ویدئو</h4><p class="tool-hint">برای تبدیل گفتار داخل فایل ویدئو به زیرنویس، نشانی یک سرویس هوش مصنوعی سازگار وارد کنید. فایل با درخواست POST و فیلدهای task، language و file ارسال می‌شود.</p>
-        <label>نشانی API (اختیاری)<input id="aiEndpoint" type="url" placeholder="https://your-server.example/api/media"></label>
-        <label>فایل ویدئو<input id="aiVideoFile" type="file" accept="video/*"></label><label>زبان گفتار<select id="aiSpeechLanguage"><option value="fa">فارسی</option><option value="en">انگلیسی</option><option value="auto">تشخیص خودکار</option></select></label>
-        <button id="aiCaptionBtn" type="button">ساخت زیرنویس با API</button><textarea id="aiCaptionResult" placeholder="متن یا زیرنویس SRT دریافتی"></textarea><button id="aiCaptionDownload" class="secondary-btn" type="button">دانلود زیرنویس SRT</button>
-      </section>
-      <section class="tool-panel">
-        <h4>حذف پس‌زمینه تصویر با هوش مصنوعی</h4><p class="tool-hint">این قابلیت از طریق API قابل اتصال است؛ تا زمانی که سرویس سازگار تنظیم نشود، پردازش ابری فعال نیست.</p>
-        <input id="removeBgImage" type="file" accept="image/*"><button id="removeBgBtn" type="button">حذف پس‌زمینه</button><a id="removeBgDownload" class="download-link" hidden>دانلود تصویر بدون پس‌زمینه</a>
-      </section>
-      <div class="tool-hint">برای قابلیت‌های ابری، باید API اختصاصی با دسترسی CORS و سیاست حفظ حریم خصوصی مشخص شود. کلید محرمانه API را داخل فایل HTML قرار ندهید.</div>
-    </div>
-
     <!-- ابزارهای مهندسی صنایع غذایی -->
     <div id="foodTab" class="tabcontent utility-tab">
       <h3>جعبه‌ابزار مهندسی صنایع غذایی</h3>
@@ -445,21 +429,13 @@
       <section class="tool-panel"><h4>محاسبه مقدار ماده جامد بر اساس بریکس</h4><div class="form-grid"><label>جرم محلول (kg)<input id="brixMass" type="number" min="0" step="any"></label><label>بریکس (°Bx)<input id="brixValue" type="number" min="0" max="100" step="any"></label></div><button id="brixCalc" type="button">محاسبه ماده جامد تقریبی</button><div id="brixResult" class="utility-result">نتیجه نمایش داده می‌شود.</div><p class="tool-hint">این محاسبه تخمینی بر مبنای درصد جرمی مواد محلول است؛ بریکس در نمونه‌های چندجزئی الزاماً برابر درصد قند نیست.</p></section>
     </div>
 
-    <!-- ابزارهای فایل و PDF -->
-    <div id="filesTab" class="tabcontent utility-tab">
-      <h3>مدیریت فایل و PDF</h3>
-      <section class="tool-panel"><h4>تبدیل چند تصویر به PDF</h4><input id="imagesToPdf" type="file" accept="image/*" multiple><label>اندازه صفحه<select id="pdfPageSize"><option value="a4">A4</option><option value="letter">Letter</option></select></label><button id="imagesToPdfBtn" type="button">ساخت PDF</button></section>
-      <section class="tool-panel"><h4>ادغام فایل‌های PDF</h4><p class="tool-hint">فایل‌ها در مرورگر پردازش می‌شوند.</p><input id="pdfMergeFiles" type="file" accept="application/pdf,.pdf" multiple><button id="pdfMergeBtn" type="button">ادغام PDFها</button></section>
-      <section class="tool-panel"><h4>اطلاعات فایل</h4><input id="fileInfoInput" type="file" multiple><div id="fileInfoResult" class="utility-result">فایلی انتخاب نشده است.</div></section>
-    </div>
+
 
   </div>
 
 
   <script src="app.js"></script>
   <script src="https://unpkg.com/@ffmpeg/ffmpeg@0.12.10/dist/umd/ffmpeg.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
   <script src="video-tools.js"></script>
   <script src="ai-food-file-tools.js"></script>
   <script>
