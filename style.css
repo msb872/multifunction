@@ -1149,3 +1149,19 @@ body{padding:24px;background:var(--bg);text-align:right;background-image:radial-
     white-space: normal !important;
   }
 }
+
+
+/* نمایش صحیح فیلتر منو و پیام نبود نتیجه */
+.tabs .tablinks[hidden],
+.tabs [hidden] {
+  display: none !important;
+}
+.tool-search-empty {
+  padding: 7px 9px;
+  margin: 2px 0;
+  border: 1px dashed var(--border);
+  border-radius: 7px;
+  color: var(--muted);
+  font-size: .74rem;
+  text-align: center;
+}

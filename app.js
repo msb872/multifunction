@@ -580,14 +580,53 @@
   const firstTab = $("defaultOpen");
   if(firstTab) firstTab.click();
 
-  // جست‌وجوی سریع ابزارها در منوی کناری
+  // جست‌وجوی زنده و قابل اتکای گزینه‌های منوی کناری
   const toolSearch = $("toolSearch");
-  toolSearch?.addEventListener("input", () => {
-    const query = toolSearch.value.trim().toLocaleLowerCase("fa");
-    document.querySelectorAll(".tabs .tablinks").forEach(button => {
-      button.hidden = query !== "" && !button.textContent.toLocaleLowerCase("fa").includes(query);
+  const sidebarTabs = Array.from(document.querySelectorAll(".tabs .tablinks"));
+  let searchEmptyState = $("toolSearchEmpty");
+
+  if (toolSearch) {
+    if (!searchEmptyState) {
+      searchEmptyState = document.createElement("div");
+      searchEmptyState.id = "toolSearchEmpty";
+      searchEmptyState.className = "tool-search-empty";
+      searchEmptyState.textContent = "موردی پیدا نشد";
+      searchEmptyState.hidden = true;
+      toolSearch.closest(".tabs")?.insertBefore(searchEmptyState, sidebarTabs[0] || null);
+    }
+
+    const normalizeSearchText = value => String(value || "")
+      .toLocaleLowerCase("fa")
+      .replace(/[يى]/g, "ی")
+      .replace(/ك/g, "ک")
+      .replace(/[\u064B-\u065F\u0670]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+
+    const filterSidebarTools = () => {
+      const query = normalizeSearchText(toolSearch.value);
+      let visibleCount = 0;
+
+      sidebarTabs.forEach(button => {
+        const label = normalizeSearchText(button.textContent);
+        const matches = !query || label.includes(query);
+        button.hidden = !matches;
+        if (matches) visibleCount++;
+      });
+
+      if (searchEmptyState) searchEmptyState.hidden = !query || visibleCount > 0;
+    };
+
+    toolSearch.addEventListener("input", filterSidebarTools);
+    toolSearch.addEventListener("search", filterSidebarTools);
+    toolSearch.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        toolSearch.value = "";
+        filterSidebarTools();
+        toolSearch.blur();
+      }
     });
-  });
+  }
 
   // دکمه‌های اصلی
   $("generateBarcodesBtn")?.addEventListener("click", generateBarcodes);
