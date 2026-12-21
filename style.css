@@ -1061,3 +1061,91 @@ body{padding:24px;background:var(--bg);text-align:right;background-image:radial-
     text-align: center;
   }
 }
+
+
+/* اصلاح نهایی منو: راهنما و درباره سازنده در منو، با فاصله‌های فشرده */
+@media (min-width: 761px) {
+  .container .tabs {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 2px !important;
+    padding: 9px !important;
+    max-height: calc(100vh - 24px) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    scrollbar-width: thin;
+  }
+  .container .tabs .sidebar-topline {
+    margin-bottom: 4px !important;
+    padding-bottom: 7px !important;
+  }
+  .container .tabs .sidebar-brand strong { font-size: .88rem; }
+  .container .tabs .sidebar-brand small { font-size: .66rem; }
+  .container .tabs .theme-toggle {
+    min-height: 31px !important;
+    padding: 4px 7px !important;
+    font-size: .68rem !important;
+  }
+  .container .tabs .sidebar-search {
+    min-height: 31px !important;
+    margin-bottom: 2px;
+  }
+  .container .tabs .sidebar-caption {
+    padding: 3px 2px !important;
+    margin: 0 !important;
+    font-size: .7rem;
+  }
+  .container .tabs .tablinks {
+    display: flex !important;
+    flex: 0 0 auto !important;
+    width: 100% !important;
+    min-height: 29px !important;
+    height: 29px;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    padding: 3px 9px !important;
+    margin: 0 !important;
+    border-radius: 7px !important;
+    font-size: .76rem !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+  }
+}
+@media (min-width: 761px) and (max-height: 700px) {
+  .container .tabs { gap: 1px !important; padding: 7px !important; }
+  .container .tabs .tablinks { min-height: 26px !important; height: 26px; padding: 2px 8px !important; font-size: .72rem !important; }
+  .container .tabs .sidebar-topline { margin-bottom: 2px !important; padding-bottom: 4px !important; }
+  .container .tabs .sidebar-search { min-height: 27px !important; }
+}
+@media (max-width: 760px) {
+  .container .tabs {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 5px !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 8px !important;
+  }
+  .container .tabs .sidebar-topline,
+  .container .tabs .sidebar-search {
+    flex: 1 0 100% !important;
+    width: 100%;
+  }
+  .container .tabs .tablinks {
+    display: flex !important;
+    flex: 1 1 calc(33.333% - 5px) !important;
+    width: calc(33.333% - 5px) !important;
+    min-width: 0 !important;
+    min-height: 34px !important;
+    height: auto;
+    justify-content: center !important;
+    padding: 6px 4px !important;
+    font-size: .73rem !important;
+    line-height: 1.35 !important;
+    text-align: center !important;
+    white-space: normal !important;
+  }
+}
