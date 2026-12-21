@@ -55,7 +55,7 @@ input[type="range"]{accent-color:var(--primary);vertical-align:middle}
  .tabs button{font-size:.85rem;padding:9px 11px}.edit-controls>div{width:100%}
  button{padding:9px 12px;font-size:.9rem}.inline-controls>*{max-width:100%}
 }
-@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
 /* ===============================
    چیدمان جدید تب ویرایش عکس
@@ -787,7 +787,7 @@ input[type="range"]{accent-color:var(--primary);vertical-align:middle}
 .scan-result{max-width:650px;margin:18px auto;padding:14px;border:1px solid var(--border);border-radius:12px;background:var(--surface-2)}
 .scan-result label{display:block;font-weight:bold;margin-bottom:8px}
 .scan-result textarea{display:block;width:100%;height:100px}
-@media(max-width:520px){#reader{width:100%}.scanner-actions>*{width:100%}.scan-file-picker{box-sizing:border-box}
+@media(max-width:520px){#reader{width:100%}.scanner-actions>*{width:100%}.scan-file-picker{box-sizing:border-box}}
 
 /* ابزارهای محاسباتی و تبدیل واحد پیشرفته */
 .utility-tab{display:grid;gap:14px;text-align:right}
@@ -804,14 +804,14 @@ input[type="range"]{accent-color:var(--primary);vertical-align:middle}
 .tool-hint{color:var(--muted);font-size:.85rem}
 #unitSelectors{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 #unitSelectors select{min-width:min(220px,100%)}
-@media(max-width:600px){.utility-card{padding:12px}.utility-actions>*{flex:1 1 100%}#unitSelectors select{flex:1 1 100%}
+@media(max-width:600px){.utility-card{padding:12px}.utility-actions>*{flex:1 1 100%}#unitSelectors select{flex:1 1 100%}}
 
 
 /* نسخه ۳: استودیوی ویدئو، AI، مهندسی غذا و مدیریت فایل */
 .section-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:right}.section-heading h3{margin:0}.section-heading p{margin:4px 0;color:var(--muted);font-size:.82rem}.feature-pill{padding:5px 10px;border-radius:20px;background:var(--surface-2);border:1px solid var(--border);font-size:.75rem;color:var(--primary)}
 .tool-panel{padding:14px;margin:12px 0;border:1px solid var(--border);border-radius:12px;background:var(--surface-2);text-align:right}.tool-panel h4{margin:0 0 10px}.tool-panel input[type=file]{max-width:100%}.tool-panel label{display:flex;flex-direction:column;gap:5px;font-size:.86rem}.tool-panel input:not([type=file]):not([type=checkbox]),.tool-panel select{width:100%;margin:0;padding:9px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text)}.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}.tool-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.tool-actions>*{flex:1 1 160px}.clip-list{display:grid;gap:7px;margin-top:12px}.clip-row{display:flex;align-items:center;gap:8px;padding:8px;border:1px solid var(--border);border-radius:9px;background:var(--surface)}.clip-row[draggable=true]{cursor:grab}.clip-row .clip-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.83rem}.clip-row button{padding:6px 9px}.empty-note{padding:14px;text-align:center;color:var(--muted)}.video-workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:12px}.video-preview-panel video,#videoOutputPreview{width:100%;max-height:360px;background:#111;border-radius:9px}.video-settings .check-row{display:flex;gap:16px;flex-wrap:wrap;margin:10px 0}.check-row label{display:flex;align-items:center;gap:6px}.progress-wrap{display:grid;gap:6px;margin-top:12px}.progress-wrap progress,#ocrProgress{width:100%;height:12px;accent-color:var(--primary)}#videoStatus{font-size:.8rem;color:var(--muted)}.download-link{display:inline-block;margin:10px;padding:10px 14px;border-radius:8px;background:var(--primary);color:white;text-decoration:none}.utility-result{white-space:pre-wrap}.tool-panel textarea{width:100%;min-height:110px;text-align:right}.tool-panel>button{margin:8px 4px 0}.tool-hint{font-size:.78rem;color:var(--muted);line-height:1.8}.pro-video-tab{text-align:right}.pro-video-tab>video{max-width:100%}
-@media(max-width:760px){.video-workspace{grid-template-columns:1fr}.section-heading{align-items:flex-start}.video-preview-panel video,#videoOutputPreview{max-height:260px}.tool-actions>*{flex:1 1 100%}.clip-row{flex-wrap:wrap}.form-grid{grid-template-columns:1fr 1fr}
-@media(max-width:420px){.form-grid{grid-template-columns:1fr}.section-heading{flex-direction:column}
+@media(max-width:760px){.video-workspace{grid-template-columns:1fr}.section-heading{align-items:flex-start}.video-preview-panel video,#videoOutputPreview{max-height:260px}.tool-actions>*{flex:1 1 100%}.clip-row{flex-wrap:wrap}.form-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.form-grid{grid-template-columns:1fr}.section-heading{flex-direction:column}}
 
 
 /* ============================
@@ -872,7 +872,7 @@ body{padding:24px;background:var(--bg);text-align:right;background-image:radial-
 [data-theme="dark"] .tool-card-icon.teal{color:#5eead4}
 .tabcontent:not(.dashboard-home){box-shadow:0 8px 30px rgba(20,40,50,.045)}
 .tabcontent button,.tabcontent .file-picker{min-height:42px}
-@media(max-width:1050px){.dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:1050px){.dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){
  body{padding:10px}
  .container{grid-template-columns:minmax(0,1fr);gap:10px}
@@ -1006,53 +1006,4 @@ body{padding:24px;background:var(--bg);text-align:right;background-image:radial-
   .dashboard-welcome h2{font-size:1.05rem}
   .dashboard-welcome p{font-size:.72rem}
   .welcome-mark{font-size:2rem;padding:0 2px}
-}
-
-
-/* منوی فشرده با دسترسی مستقیم به راهنما و معرفی سازنده */
-.tabs {
-  gap: 3px;
-  padding: 10px;
-}
-.tabs .tablinks {
-  min-height: 32px;
-  padding: 5px 9px;
-  line-height: 1.35;
-  font-size: .79rem;
-}
-.tabs [hidden] { display: none !important; }
-.tabs .info-nav-link {
-  border: 1px solid var(--border);
-  background: var(--surface-2);
-}
-.tabs .info-nav-link.active {
-  background: var(--primary);
-  border-color: var(--primary);
-}
-.info-page {
-  min-height: 0;
-}
-.info-page .usage-guide,
-.info-page .about-author {
-  margin-top: 0;
-}
-@media (min-width: 761px) {
-  .tabs {
-    max-height: calc(100vh - 28px);
-    overflow-y: auto;
-    scrollbar-width: thin;
-  }
-}
-@media (max-width: 760px) {
-  .tabs {
-    gap: 5px;
-    padding: 8px;
-  }
-  .tabs .tablinks {
-    min-height: 34px;
-    flex: 1 1 calc(33.333% - 5px);
-    width: calc(33.333% - 5px);
-    padding: 6px 5px;
-    font-size: .76rem;
-  }
 }
