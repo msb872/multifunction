@@ -31,8 +31,11 @@
     </header>
 
     <!-- منوی تب‌ها -->
-    <div class="tabs">
-      <button type="button" class="tablinks" data-tab="barcodeTab" id="defaultOpen">بارکد</button>
+    <div class="tabs"><div class="sidebar-brand"><span class="brand-mark">M</span><div><strong>MultiFunction</strong><small>میزکار ابزارهای کاربردی</small></div></div>
+      <label class="sidebar-search"><span aria-hidden="true">⌕</span><input id="toolSearch" type="search" placeholder="جست‌وجوی ابزار..." aria-label="جست‌وجوی ابزارها"></label>
+      <div class="sidebar-caption">منوی ابزارها</div>
+      <button type="button" class="tablinks" data-tab="homeTab" id="defaultOpen">⌂ خانه</button>
+      <button type="button" class="tablinks" data-tab="barcodeTab">بارکد</button>
       <button type="button" class="tablinks" data-tab="qrTab">QR Code</button>
       <button type="button" class="tablinks" data-tab="scannerTab">اسکنر</button>
       <button type="button" class="tablinks" data-tab="compressTab">کاهش حجم تصویر</button>
@@ -45,6 +48,36 @@
       <button type="button" class="tablinks" data-tab="foodTab">مهندسی غذا</button>
       <button type="button" class="tablinks" data-tab="filesTab">فایل و PDF</button>
     </div>
+
+
+    <!-- داشبورد خانه -->
+    <section id="homeTab" class="tabcontent dashboard-home">
+      <div class="dashboard-welcome">
+        <div><span class="eyebrow">میزکار شخصی شما</span><h2>به ابزار چندمنظوره خوش آمدید</h2><p>ابزار موردنیازتان را سریع پیدا کنید و از همان‌جا کار را ادامه دهید.</p></div>
+        <div class="welcome-mark" aria-hidden="true">✦</div>
+      </div>
+      <div class="dashboard-stats">
+        <div class="stat-card"><span class="stat-icon">▦</span><div><strong>۱۲ بخش</strong><small>مجموعه ابزارها</small></div></div>
+        <div class="stat-card"><span class="stat-icon">⌁</span><div><strong>چندمنظوره</strong><small>تصویر، فایل و محاسبات</small></div></div>
+        <div class="stat-card"><span class="stat-icon">◈</span><div><strong>فارسی</strong><small>رابط کاربری راست‌چین</small></div></div>
+      </div>
+      <div class="dashboard-section-heading"><div><h3>دسترسی سریع</h3><p>برای ورود به هر ابزار، کارت مربوطه را انتخاب کنید.</p></div></div>
+      <div class="dashboard-grid">
+        <button type="button" class="tablinks dashboard-tool-card" data-tab="barcodeTab"><span class="tool-card-icon teal">▥</span><span class="tool-card-copy"><strong>ساخت بارکد</strong><small>تولید و ذخیره انواع بارکد</small></span><span class="card-arrow">←</span></button>
+        <button type="button" class="tablinks dashboard-tool-card" data-tab="qrTab"><span class="tool-card-icon blue">▦</span><span class="tool-card-copy"><strong>ساخت QR Code</strong><small>تبدیل متن و لینک به QR</small></span><span class="card-arrow">←</span></button>
+        <button type="button" class="tablinks dashboard-tool-card" data-tab="scannerTab"><span class="tool-card-icon violet">⌕</span><span class="tool-card-copy"><strong>اسکنر کد</strong><small>اسکن با دوربین یا تصویر</small></span><span class="card-arrow">←</span></button>
+        <button type="button" class="tablinks dashboard-tool-card" data-tab="compressTab"><span class="tool-card-icon amber">▧</span><span class="tool-card-copy"><strong>کاهش حجم تصویر</strong><small>تنظیم کیفیت و فرمت خروجی</small></span><span class="card-arrow">←</span></button>
+        <button type="button" class="tablinks dashboard-tool-card" data-tab="editTab"><span class="tool-card-icon pink">✎</span><span class="tool-card-copy"><strong>ویرایش عکس</strong><small>فیلتر، نور، اندازه و چرخش</small></span><span class="card-arrow">←</span></button>
+        <button type="button" class="tablinks dashboard-tool-card" data-tab="galleryTab"><span class="tool-card-icon blue">▧</span><span class="tool-card-copy"><strong>گالری تصاویر</strong><small>مدیریت و خروجی گرفتن</small></span><span class="card-arrow">←</span></button>
+        <button type="button" class="tablinks dashboard-tool-card" data-tab="convertTab"><span class="tool-card-icon teal">⇄</span><span class="tool-card-copy"><strong>تبدیل واحد</strong><small>تبدیل سریع واحدهای مختلف</small></span><span class="card-arrow">←</span></button>
+        <button type="button" class="tablinks dashboard-tool-card" data-tab="percentTab"><span class="tool-card-icon amber">％</span><span class="tool-card-copy"><strong>محاسبات و درصد</strong><small>درصد، تخفیف و ماشین‌حساب</small></span><span class="card-arrow">←</span></button>
+        <button type="button" class="tablinks dashboard-tool-card" data-tab="videoTab"><span class="tool-card-icon violet">▶</span><span class="tool-card-copy"><strong>استودیوی ویدئو</strong><small>برش، تنظیم و ادغام کلیپ</small></span><span class="card-arrow">←</span></button>
+        <button type="button" class="tablinks dashboard-tool-card" data-tab="aiTab"><span class="tool-card-icon pink">✧</span><span class="tool-card-copy"><strong>ابزارهای هوشمند</strong><small>OCR و پردازش رسانه</small></span><span class="card-arrow">←</span></button>
+        <button type="button" class="tablinks dashboard-tool-card" data-tab="foodTab"><span class="tool-card-icon teal">⚗</span><span class="tool-card-copy"><strong>مهندسی غذا</strong><small>رطوبت، بریکس و موازنه جرم</small></span><span class="card-arrow">←</span></button>
+        <button type="button" class="tablinks dashboard-tool-card" data-tab="filesTab"><span class="tool-card-icon blue">▤</span><span class="tool-card-copy"><strong>فایل و PDF</strong><small>تبدیل تصویر و مدیریت PDF</small></span><span class="card-arrow">←</span></button>
+      </div>
+      <div class="dashboard-note"><span>ⓘ</span><p>فایل‌های تصویری و محاسبات تا حد امکان در مرورگر دستگاه شما پردازش می‌شوند.</p></div>
+    </section>
 
     <!-- تب بارکد -->
     <div id="barcodeTab" class="tabcontent">

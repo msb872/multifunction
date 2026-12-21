@@ -10,7 +10,8 @@
         tablinks[i].className = tablinks[i].className.replace(" active", "");
       }
       document.getElementById(tabName).style.display = "block";
-      evt.currentTarget.className += " active";
+      const navButton = document.querySelector('.tabs .tablinks[data-tab="' + tabName + '"]');
+      (navButton || evt.currentTarget).classList.add("active");
     }
     // فعال‌سازی تب پیش‌فرض
     // تب پیش‌فرض در بخش راه‌اندازی پایین فعال می‌شود.
@@ -578,6 +579,15 @@
   });
   const firstTab = $("defaultOpen");
   if(firstTab) firstTab.click();
+
+  // جست‌وجوی سریع ابزارها در منوی کناری
+  const toolSearch = $("toolSearch");
+  toolSearch?.addEventListener("input", () => {
+    const query = toolSearch.value.trim().toLocaleLowerCase("fa");
+    document.querySelectorAll(".tabs .tablinks").forEach(button => {
+      button.hidden = query !== "" && !button.textContent.toLocaleLowerCase("fa").includes(query);
+    });
+  });
 
   // دکمه‌های اصلی
   $("generateBarcodesBtn")?.addEventListener("click", generateBarcodes);
