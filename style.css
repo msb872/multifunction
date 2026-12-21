@@ -953,3 +953,25 @@ body{padding:24px;background:var(--bg);text-align:right;background-image:radial-
 @media(max-width:480px){
   .guide-steps{grid-template-columns:1fr}
 }
+
+
+/* حذف سربرگ بزرگ و انتقال تنظیمات به نوار ابزار */
+.container{grid-template-columns:260px minmax(0,1fr);gap:16px}
+.tabs{grid-column:1;grid-row:1;align-self:start}
+.tabcontent{grid-column:2;grid-row:1}
+.sidebar-topline{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;padding-bottom:10px;border-bottom:1px solid var(--border)}
+.sidebar-brand{padding:0!important;margin:0!important;min-width:0}
+.theme-toggle{flex:0 0 auto;min-height:38px;padding:7px 10px;font-size:.76rem;white-space:nowrap}
+.about-author{display:flex;align-items:center;gap:14px;margin-top:16px;padding:18px;border:1px solid var(--border);border-radius:15px;background:var(--surface-2);text-align:right}
+.author-avatar{display:grid;place-items:center;flex:0 0 52px;height:52px;border-radius:15px;background:rgba(15,118,110,.13);color:var(--primary);font-weight:800;font-size:1rem}
+.about-author .eyebrow{color:var(--primary);font-size:.7rem;font-weight:700}
+.about-author h3{margin:2px 0 3px;font-size:1rem}
+.about-author p{margin:0;color:var(--muted);font-size:.78rem;line-height:1.9}
+@media(max-width:760px){
+  .container{grid-template-columns:minmax(0,1fr);gap:10px}
+  .tabs{grid-column:1;grid-row:1;position:static}
+  .tabcontent{grid-column:1;grid-row:2}
+  .sidebar-topline{width:100%;flex:1 0 100%;margin-bottom:4px}
+  .sidebar-brand{display:flex!important}
+  .about-author{align-items:flex-start;padding:14px}
+}
