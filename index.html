@@ -22,16 +22,15 @@
 <body>
   <div class="container">
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
-    <header class="app-header">
-      <div>
-        <h1>ابزار چندمنظوره</h1>
-        <p>بارکد، QR، تصاویر، گالری و تبدیل واحد- مصیب خانی</p>
-      </div>
-      <button type="button" id="themeToggle" class="secondary-btn" aria-label="تغییر حالت نمایش">🌙 حالت شب</button>
-    </header>
+
 
     <!-- منوی تب‌ها -->
-    <div class="tabs"><div class="sidebar-brand"><span class="brand-mark">M</span><div><strong>MultiFunction</strong><small>میزکار ابزارهای کاربردی</small></div></div>
+        <!-- منوی اصلی و تنظیمات نمایش -->
+    <div class="tabs">
+      <div class="sidebar-topline">
+        <div class="sidebar-brand"><span class="brand-mark">M</span><div><strong>MultiFunction</strong><small>میزکار ابزارهای کاربردی</small></div></div>
+        <button type="button" id="themeToggle" class="theme-toggle secondary-btn" aria-label="تغییر حالت نمایش">🌙 حالت شب</button>
+      </div>
       <label class="sidebar-search"><span aria-hidden="true">⌕</span><input id="toolSearch" type="search" placeholder="جست‌وجوی ابزار..." aria-label="جست‌وجوی ابزارها"></label>
       <div class="sidebar-caption">منوی ابزارها</div>
       <button type="button" class="tablinks" data-tab="homeTab" id="defaultOpen">⌂ خانه</button>
@@ -73,12 +72,20 @@
         <button type="button" class="tablinks dashboard-tool-card" data-tab="foodTab"><span class="tool-card-icon teal">⚗</span><span class="tool-card-copy"><strong>مهندسی غذا</strong><small>رطوبت، بریکس و موازنه جرم</small></span><span class="card-arrow">←</span></button>
       </div>
       <section class="usage-guide" aria-labelledby="usageGuideTitle">
-        <div class="guide-heading"><span class="guide-symbol">?</span><div><h3 id="usageGuideTitle">راهنمای استفاده</h3><p>برای شروع، ابزار مناسب را انتخاب کنید و مراحل زیر را دنبال کنید.</p></div></div>
+        <div class="guide-heading"><span class="guide-symbol">?</span><div><h3 id="usageGuideTitle">راهنمای استفاده</h3><p>از انتخاب ابزار تا ذخیره نتیجه، این مراحل را دنبال کنید.</p></div></div>
         <div class="guide-steps">
           <article><strong>۱. انتخاب ابزار</strong><p>از منوی کنار صفحه یا کارت‌های دسترسی سریع، ابزار موردنظر را باز کنید.</p></article>
-          <article><strong>۲. وارد کردن اطلاعات</strong><p>متن، عدد یا فایل موردنیاز را در کادرهای مشخص‌شده وارد یا انتخاب کنید.</p></article>
-          <article><strong>۳. اجرا و دریافت نتیجه</strong><p>روی دکمه محاسبه، ساخت یا پردازش بزنید؛ سپس نتیجه را بررسی و در صورت نیاز ذخیره کنید.</p></article>
+          <article><strong>۲. وارد کردن اطلاعات</strong><p>اطلاعات را مطابق عنوان هر ورودی وارد کنید؛ در ابزارهای تصویری، فایل موردنظر را از دستگاه انتخاب کنید.</p></article>
+          <article><strong>۳. اجرا و دریافت نتیجه</strong><p>دکمه مربوط به ساخت، محاسبه یا پردازش را بزنید. نتیجه را بررسی کنید و در صورت نیاز با گزینه ذخیره، خروجی بگیرید.</p></article>
           <article><strong>نکته مهم</strong><p>برای اسکن دوربینی و برخی قابلیت‌های مرورگر، دسترسی دوربین و اتصال امن HTTPS لازم است.</p></article>
+        </div>
+      </section>
+      <section class="about-author" aria-labelledby="aboutAuthorTitle">
+        <div class="author-avatar" aria-hidden="true">م‌خ</div>
+        <div>
+          <span class="eyebrow">درباره سازنده</span>
+          <h3 id="aboutAuthorTitle">مصیب خانی</h3>
+          <p>مهندس صنایع غذایی و تهیه‌کننده ابزار چندمنظوره؛ مجموعه‌ای از ابزارهای کاربردی برای کارهای روزمره، پردازش تصویر، محاسبات و مهندسی صنایع غذایی.</p>
         </div>
       </section>
       <div class="dashboard-note"><span>ⓘ</span><p>فایل‌های تصویری و محاسبات تا حد امکان در مرورگر دستگاه شما پردازش می‌شوند.</p></div>
