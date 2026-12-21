@@ -10,7 +10,8 @@
         tablinks[i].className = tablinks[i].className.replace(" active", "");
       }
       document.getElementById(tabName).style.display = "block";
-      evt.currentTarget.className += " active";
+      const navButton = document.querySelector('.tabs .tablinks[data-tab="' + tabName + '"]');
+      (navButton || evt.currentTarget).classList.add("active");
     }
     // فعال‌سازی تب پیش‌فرض
     // تب پیش‌فرض در بخش راه‌اندازی پایین فعال می‌شود.
