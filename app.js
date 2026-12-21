@@ -579,6 +579,15 @@
   const firstTab = $("defaultOpen");
   if(firstTab) firstTab.click();
 
+  // جست‌وجوی سریع ابزارها در منوی کناری
+  const toolSearch = $("toolSearch");
+  toolSearch?.addEventListener("input", () => {
+    const query = toolSearch.value.trim().toLocaleLowerCase("fa");
+    document.querySelectorAll(".tabs .tablinks").forEach(button => {
+      button.hidden = query !== "" && !button.textContent.toLocaleLowerCase("fa").includes(query);
+    });
+  });
+
   // دکمه‌های اصلی
   $("generateBarcodesBtn")?.addEventListener("click", generateBarcodes);
   $("saveBarcodePngBtn")?.addEventListener("click", () => saveBarcodes("png"));
