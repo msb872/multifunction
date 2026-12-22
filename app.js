@@ -432,43 +432,54 @@
       };
       img.src = imgSrc;
     }
-    function saveGalleryPDF(){
-      const { jsPDF } = window.jspdf;
-      const doc = new jsPDF();
-      const images = document.querySelectorAll(".image-box img");
-      const descriptions = document.querySelectorAll(".image-box textarea");
-      images.forEach((img, index) => {
-        if(index > 0) doc.addPage();
-        let imgProps = doc.getImageProperties(img.src);
-        let pdfWidth = doc.internal.pageSize.getWidth();
-        let pdfHeight = doc.internal.pageSize.getHeight();
-        let imgWidth = imgProps.width;
-        let imgHeight = imgProps.height;
-        let scaleFactor = 100 / imgWidth;
-        let displayWidth = imgWidth * scaleFactor;
-        let displayHeight = imgHeight * scaleFactor;
-        let x = (pdfWidth - displayWidth) / 2;
-        let y = (pdfHeight - displayHeight) / 2 - 10;
-        doc.addImage(img.src, "PNG", x, y, displayWidth, displayHeight);
-        let text = descriptions[index].value;
-        doc.text(text, pdfWidth/2, y + displayHeight + 10, {align:"center"});
-      });
-      doc.save("gallery.pdf");
+    async function loadImageDimensions(dataUrl){
+      const image = new Image();
+      await new Promise((resolve,reject)=>{ image.onload=resolve; image.onerror=reject; image.src=dataUrl; });
+      return image;
     }
-    function saveGalleryHTML(){
-      let htmlContent = "<html><head><meta charset='UTF-8'><title>گالری تصاویر</title></head><body style='text-align\:center;font-family\:Arial;'>";
-      const images = document.querySelectorAll(".image-box img");
-      const descriptions = document.querySelectorAll(".image-box textarea");
-      images.forEach((img, index) => {
-        htmlContent += `<div style='border:1px solid #ccc;padding:10px;margin:10px;display\:inline-block;'>
-          <img src="${img.src}" style='width\:auto;max-width:100%;'><p>${descriptions[index].value}</p></div>`;
-      });
-      htmlContent += "</body></html>";
-      let blob = new Blob([htmlContent], { type: "text/html" });
-      let link = document.createElement("a");
-      link.href = URL.createObjectURL(blob);
-      link.download = "gallery.html";
-      link.click();
+    function imageToPngDataUrl(image){
+      const canvas=document.createElement("canvas");
+      canvas.width=image.naturalWidth || image.width;
+      canvas.height=image.naturalHeight || image.height;
+      canvas.getContext("2d").drawImage(image,0,0,canvas.width,canvas.height);
+      return canvas.toDataURL("image/png");
+    }
+    async function saveGalleryPDF(){
+      const { jsPDF } = window.jspdf || {};
+      if(!jsPDF){ window.showToast?.("کتابخانه PDF در دسترس نیست."); return; }
+      const items=Array.from(document.querySelectorAll(".image-box img"));
+      if(!items.length){ window.showToast?.("ابتدا تصویر به گالری اضافه کنید."); return; }
+      try{
+        let doc=null;
+        for(let i=0;i<items.length;i++){
+          const image=await loadImageDimensions(items[i].src);
+          const pxToMm=25.4/96;
+          const widthMm=image.naturalWidth*pxToMm;
+          const heightMm=image.naturalHeight*pxToMm;
+          const png=imageToPngDataUrl(image);
+          if(!doc) doc=new jsPDF({orientation:widthMm>heightMm?"landscape":"portrait",unit:"mm",format:[widthMm,heightMm],compress:true});
+          else doc.addPage([widthMm,heightMm],widthMm>heightMm?"landscape":"portrait");
+          doc.addImage(png,"PNG",0,0,widthMm,heightMm,undefined,"FAST");
+        }
+        doc.save("gallery-original-size.pdf");
+      }catch(error){ window.showToast?.("ساخت PDF ناموفق بود: "+error.message); }
+    }
+    function escapeGalleryHtml(value){
+      return String(value||"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+    }
+    async function saveGalleryHTML(){
+      const cards=Array.from(document.querySelectorAll(".image-box"));
+      if(!cards.length){ window.showToast?.("ابتدا تصویر به گالری اضافه کنید."); return; }
+      const sections=cards.map(card=>{
+        const img=card.querySelector("img");
+        const description=card.querySelector("textarea")?.value||"";
+        const alt=escapeGalleryHtml(img?.alt||"تصویر");
+        return `<figure><img src="${img.src}" width="${img.naturalWidth||img.width}" height="${img.naturalHeight||img.height}" alt="${alt}"><figcaption>${escapeGalleryHtml(description)}</figcaption></figure>`;
+      }).join("\n");
+      const htmlContent="<!doctype html><html lang='fa' dir='rtl'><head><meta charset='UTF-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>گالری تصاویر</title><style>body{font-family:Arial,sans-serif;margin:24px}main{display:grid;gap:24px}figure{margin:0;padding:12px;border:1px solid #ccc;overflow:auto}img{display:block;width:auto;height:auto;max-width:none;object-fit:contain}figcaption{white-space:pre-wrap;margin-top:8px}</style></head><body><main>${sections}</main></body></html>";
+      const url=URL.createObjectURL(new Blob([htmlContent],{type:"text/html;charset=utf-8"}));
+      const link=document.createElement("a");link.href=url;link.download="gallery-original-size.html";link.click();
+      setTimeout(()=>URL.revokeObjectURL(url),1500);
     }
 
     // ------------------------------

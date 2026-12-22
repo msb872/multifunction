@@ -310,6 +310,7 @@
     <!-- تب گالری تصاویر -->
     <div id="galleryTab" class="tabcontent">
       <h3>گالری تصاویر</h3>
+      <p class="tool-hint">خروجی PDF با اندازه فیزیکی متناظر با ابعاد پیکسلی تصویر در وضوح ۹۶ DPI ساخته می‌شود. در HTML نیز عرض و ارتفاع ذاتی تصویر حفظ می‌شود.</p>
       <input type="file" id="imageUpload" multiple accept="image/*">
       <div class="controls">
         <button type="button" id="clearGalleryBtn" class="danger-btn">پاک کردن گالری</button>
@@ -437,6 +438,20 @@
     <!-- ابزارهای مهندسی صنایع غذایی -->
     <div id="foodTab" class="tabcontent utility-tab">
       <h3>جعبه‌ابزار مهندسی صنایع غذایی</h3>
+      <section class="tool-panel food-formulation-panel">
+        <h4>فرمولاسیون سرکه، نمک و آب مخزن</h4>
+        <p class="tool-hint">محاسبه بر اساس درصدهای اعلامی و خلوص مواد اولیه؛ مقدار آب با فرض تقریبی جمع‌پذیری لیتر و کیلوگرم برآورد می‌شود.</p>
+        <div class="form-grid">
+          <label>حجم مخزن (لیتر)<input id="recipeTankVolume" type="number" min="0.001" step="any" value="100"></label>
+          <label>اسیدیته هدف (%)<input id="recipeAcidity" type="number" min="0" max="100" step="any" value="1.2"></label>
+          <label>خلوص / اسیدیته سرکه (%)<input id="recipeVinegarPurity" type="number" min="0.001" max="100" step="any" value="11"></label>
+          <label>نمک هدف (%)<input id="recipeSaltTarget" type="number" min="0" max="100" step="any" value="7"></label>
+          <label>خلوص نمک (%)<input id="recipeSaltPurity" type="number" min="0.001" max="100" step="any" value="99"></label>
+        </div>
+        <button id="recipeCalculateBtn" type="button">محاسبه مواد اولیه</button>
+        <div id="recipeResult" class="utility-result" aria-live="polite">مقادیر نمونه را ویرایش و محاسبه کنید.</div>
+        <p class="tool-hint">فرمول: سرکه = حجم مخزن × اسیدیته هدف ÷ خلوص سرکه؛ نمک = حجم مخزن × درصد نمک هدف ÷ خلوص نمک؛ آب = حجم مخزن − (مقدار سرکه + مقدار نمک). این روش برآورد اولیه است و جایگزین تنظیم نهایی بر اساس چگالی، حجم واقعی محلول و آزمون آزمایشگاهی نیست.</p>
+      </section>
       <section class="tool-panel"><h4>رطوبت بر پایه تر و خشک</h4><div class="form-grid"><label>جرم نمونه تر (g)<input id="moistWet" type="number" min="0" step="any"></label><label>جرم نمونه خشک (g)<input id="moistDry" type="number" min="0" step="any"></label></div><button id="moistCalc" type="button">محاسبه رطوبت</button><div id="moistResult" class="utility-result">نتیجه نمایش داده می‌شود.</div></section>
       <section class="tool-panel"><h4>رقیق‌سازی محلول (C₁V₁ = C₂V₂)</h4><div class="form-grid"><label>غلظت اولیه C₁<input id="dilC1" type="number" min="0" step="any"></label><label>غلظت نهایی C₂<input id="dilC2" type="number" min="0" step="any"></label><label>حجم نهایی V₂ (mL)<input id="dilV2" type="number" min="0" step="any"></label></div><button id="dilCalc" type="button">محاسبه حجم محلول اولیه</button><div id="dilResult" class="utility-result">نتیجه نمایش داده می‌شود.</div></section>
       <section class="tool-panel"><h4>راندمان و ضایعات تولید</h4><div class="form-grid"><label>ورودی خط تولید (kg)<input id="yieldInput" type="number" min="0" step="any"></label><label>محصول سالم (kg)<input id="yieldOutput" type="number" min="0" step="any"></label></div><button id="yieldCalc" type="button">محاسبه راندمان و ضایعات</button><div id="yieldResult" class="utility-result">نتیجه نمایش داده می‌شود.</div></section>
