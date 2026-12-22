@@ -7,6 +7,26 @@
  $('aiCaptionDownload')?.addEventListener('click',()=>{const t=$('aiCaptionResult').value;if(!t.trim())return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));a.download='subtitles.srt';a.click();URL.revokeObjectURL(a.href);});
  $('removeBgBtn')?.addEventListener('click',async()=>{const f=$('removeBgImage').files?.[0];if(!f){window.showToast?.('ابتدا تصویر انتخاب کنید.');return;}try{$('removeBgBtn').disabled=true;const r=await apiRequest('remove_background',f,'');const blob=await r.blob();if(!blob.type.startsWith('image/'))throw new Error('سرویس باید فایل تصویری PNG یا WebP برگرداند.');const a=$('removeBgDownload');if(a.dataset.url)URL.revokeObjectURL(a.dataset.url);a.dataset.url=URL.createObjectURL(blob);a.href=a.dataset.url;a.download='background-removed.png';a.hidden=false;a.textContent='دانلود تصویر بدون پس‌زمینه';}catch(e){window.showToast?.('خطا: '+e.message);}finally{$('removeBgBtn').disabled=false;}});
  // Food engineering: equations explicitly shown as simplified engineering estimates.
+ $('recipeCalculateBtn')?.addEventListener('click',()=>{
+   const tank=n('recipeTankVolume'),acidity=n('recipeAcidity'),vinegarPurity=n('recipeVinegarPurity'),saltTarget=n('recipeSaltTarget'),saltPurity=n('recipeSaltPurity');
+   if(!valid(tank,acidity,vinegarPurity,saltTarget,saltPurity)||tank<=0||acidity<0||acidity>100||vinegarPurity<=0||vinegarPurity>100||saltTarget<0||saltTarget>100||saltPurity<=0||saltPurity>100){
+     out('recipeResult','ورودی‌ها را بررسی کنید؛ حجم باید مثبت و درصدها بین صفر و ۱۰۰ باشند و خلوص‌ها بزرگ‌تر از صفر باشند.');return;
+   }
+   const vinegar=tank*acidity/vinegarPurity;
+   const salt=tank*saltTarget/saltPurity;
+   const water=tank-(vinegar+salt);
+   const lines=[
+    'سرکه موردنیاز: '+fmt(vinegar)+' لیتر',
+    'نمک موردنیاز: '+fmt(salt)+' کیلوگرم',
+    'آب برآوردی: '+fmt(water)+' لیتر',
+    'جمع عددی مقادیر: '+fmt(vinegar+salt+water)
+   ];
+   if(water<0) lines.push('هشدار: مقدار آب منفی شده است؛ درصدها یا مبنای محاسبه را بازبینی کنید.');
+   lines.push('فرمول سرکه: ('+fmt(tank)+' × '+fmt(acidity)+') ÷ '+fmt(vinegarPurity));
+   lines.push('فرمول نمک: ('+fmt(tank)+' × '+fmt(saltTarget)+') ÷ '+fmt(saltPurity));
+   out('recipeResult',lines.join('\n'));
+ });
+
  $('moistCalc')?.addEventListener('click',()=>{const wet=n('moistWet'),dry=n('moistDry');if(!valid(wet,dry)||wet<=0||dry<0||dry>wet){out('moistResult','جرم‌ها را معتبر وارد کنید؛ جرم خشک باید بین صفر و جرم تر باشد.');return;}out('moistResult',`رطوبت بر پایه تر: ${fmt((wet-dry)/wet*100)}٪\nرطوبت بر پایه خشک: ${dry===0?'تعریف‌نشده':fmt((wet-dry)/dry*100)}٪`);});
  $('dilCalc')?.addEventListener('click',()=>{const c1=n('dilC1'),c2=n('dilC2'),v2=n('dilV2');if(!valid(c1,c2,v2)||c1<=0||c2<0||c2>c1||v2<=0){out('dilResult','غلظت‌ها و حجم را بررسی کنید؛ برای رقیق‌سازی C₂ باید از C₁ بیشتر نباشد.');return;}const v1=c2*v2/c1;out('dilResult',`حجم محلول اولیه: ${fmt(v1)} mL\nحجم تقریبی حلال افزوده‌شده: ${fmt(v2-v1)} mL`);});
  $('yieldCalc')?.addEventListener('click',()=>{const a=n('yieldInput'),b=n('yieldOutput');if(!valid(a,b)||a<=0||b<0||b>a){out('yieldResult','مقادیر معتبر وارد کنید؛ محصول سالم نباید از ورودی بیشتر باشد.');return;}out('yieldResult',`راندمان: ${fmt(b/a*100)}٪\nضایعات/افت جرمی: ${fmt((a-b)/a*100)}٪ (${fmt(a-b)} kg)`);});
