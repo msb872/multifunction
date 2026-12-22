@@ -7,6 +7,7 @@
  $('aiCaptionDownload')?.addEventListener('click',()=>{const t=$('aiCaptionResult').value;if(!t.trim())return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'text/plain;charset=utf-8'}));a.download='subtitles.srt';a.click();URL.revokeObjectURL(a.href);});
  $('removeBgBtn')?.addEventListener('click',async()=>{const f=$('removeBgImage').files?.[0];if(!f){window.showToast?.('ابتدا تصویر انتخاب کنید.');return;}try{$('removeBgBtn').disabled=true;const r=await apiRequest('remove_background',f,'');const blob=await r.blob();if(!blob.type.startsWith('image/'))throw new Error('سرویس باید فایل تصویری PNG یا WebP برگرداند.');const a=$('removeBgDownload');if(a.dataset.url)URL.revokeObjectURL(a.dataset.url);a.dataset.url=URL.createObjectURL(blob);a.href=a.dataset.url;a.download='background-removed.png';a.hidden=false;a.textContent='دانلود تصویر بدون پس‌زمینه';}catch(e){window.showToast?.('خطا: '+e.message);}finally{$('removeBgBtn').disabled=false;}});
  // Food engineering: equations explicitly shown as simplified engineering estimates.
+ let recipeShareText='';
  $('recipeCalculateBtn')?.addEventListener('click',()=>{
    const tank=n('recipeTankVolume'),acidity=n('recipeAcidity'),vinegarPurity=n('recipeVinegarPurity'),saltTarget=n('recipeSaltTarget'),saltPurity=n('recipeSaltPurity');
    if(!valid(tank,acidity,vinegarPurity,saltTarget,saltPurity)||tank<=0||acidity<0||acidity>100||vinegarPurity<=0||vinegarPurity>100||saltTarget<0||saltTarget>100||saltPurity<=0||saltPurity>100){
@@ -15,16 +16,34 @@
    const vinegar=tank*acidity/vinegarPurity;
    const salt=tank*saltTarget/saltPurity;
    const water=tank-(vinegar+salt);
-   const lines=[
+   recipeShareText=[
     'سرکه موردنیاز: '+fmt(vinegar)+' لیتر',
     'نمک موردنیاز: '+fmt(salt)+' کیلوگرم',
     'آب برآوردی: '+fmt(water)+' لیتر',
     'جمع عددی مقادیر: '+fmt(vinegar+salt+water)
-   ];
+   ].join('\\n');
+   const lines=recipeShareText.split('\\n');
    if(water<0) lines.push('هشدار: مقدار آب منفی شده است؛ درصدها یا مبنای محاسبه را بازبینی کنید.');
    lines.push('فرمول سرکه: ('+fmt(tank)+' × '+fmt(acidity)+') ÷ '+fmt(vinegarPurity));
    lines.push('فرمول نمک: ('+fmt(tank)+' × '+fmt(saltTarget)+') ÷ '+fmt(saltPurity));
    out('recipeResult',lines.join('\n'));
+ });
+
+
+ $('recipeShareBtn')?.addEventListener('click',async()=>{
+   if(!recipeShareText){window.showToast?.('ابتدا محاسبه مواد اولیه را انجام دهید.');return;}
+   try{
+     if(navigator.share){await navigator.share({title:'نتیجه فرمولاسیون مخزن',text:recipeShareText});}
+     else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(recipeShareText);window.showToast?.('نتیجه کپی شد؛ می‌توانید آن را ارسال کنید.');}
+     else throw new Error('قابلیت اشتراک‌گذاری یا کپی در این مرورگر در دسترس نیست.');
+   }catch(e){if(e.name!=='AbortError')window.showToast?.('ارسال نتیجه ناموفق بود: '+e.message);}
+ });
+ $('recipeSaveBtn')?.addEventListener('click',()=>{
+   if(!recipeShareText){window.showToast?.('ابتدا محاسبه مواد اولیه را انجام دهید.');return;}
+   const blob=new Blob(['\\uFEFF'+recipeShareText],{type:'text/plain;charset=utf-8'});
+   const url=URL.createObjectURL(blob),a=document.createElement('a');
+   a.href=url;a.download='natije-formulation.txt';a.click();
+   setTimeout(()=>URL.revokeObjectURL(url),1000);
  });
 
  $('moistCalc')?.addEventListener('click',()=>{const wet=n('moistWet'),dry=n('moistDry');if(!valid(wet,dry)||wet<=0||dry<0||dry>wet){out('moistResult','جرم‌ها را معتبر وارد کنید؛ جرم خشک باید بین صفر و جرم تر باشد.');return;}out('moistResult',`رطوبت بر پایه تر: ${fmt((wet-dry)/wet*100)}٪\nرطوبت بر پایه خشک: ${dry===0?'تعریف‌نشده':fmt((wet-dry)/dry*100)}٪`);});
