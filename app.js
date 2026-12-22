@@ -554,19 +554,6 @@
         const change=(now-old)/Math.abs(old)*100;
         show('changeResult',change>0?`افزایش ${fmt(change)}٪`:change<0?`کاهش ${fmt(Math.abs(change))}٪`:'بدون تغییر (۰٪)');
       });
-      $('priceCalcBtn')?.addEventListener('click',()=>{
-        const base=num('basePrice'),discount=num('discountRate'),tax=num('taxRate');
-        if(!Number.isFinite(base)||!Number.isFinite(discount)||!Number.isFinite(tax)||base<0||discount<0||discount>100||tax<0){show('priceResult','مقادیر معتبر وارد کنید. تخفیف باید بین صفر تا ۱۰۰ باشد.');return;}
-        const discountAmount=base*discount/100, afterDiscount=base-discountAmount, taxAmount=afterDiscount*tax/100, final=afterDiscount+taxAmount;
-        show('priceResult',`مبلغ تخفیف: ${fmt(discountAmount)} | مالیات: ${fmt(taxAmount)} | مبلغ نهایی: ${fmt(final)}`);
-      });
-      $('basicCalcBtn')?.addEventListener('click',()=>{
-        const a=num('calcA'),b=num('calcB'),op=$('calcOperator').value;
-        if(!Number.isFinite(a)||!Number.isFinite(b)){show('basicCalcResult','لطفاً هر دو عدد را وارد کنید.');return;}
-        if(op==='/'&&b===0){show('basicCalcResult','تقسیم بر صفر امکان‌پذیر نیست.');return;}
-        const result=op==='+'?a+b:op==='-'?a-b:op==='*'?a*b:a/b;
-        show('basicCalcResult',`نتیجه: ${fmt(result)}`);
-      });
     })();
 
 // ------------------------------
