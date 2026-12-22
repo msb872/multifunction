@@ -41,7 +41,7 @@
       <button type="button" class="tablinks" data-tab="editTab">ویرایش عکس</button>
       <button type="button" class="tablinks" data-tab="galleryTab">گالری تصاویر</button>
       <button type="button" class="tablinks" data-tab="convertTab">تبدیل واحد</button>
-      <button type="button" class="tablinks" data-tab="percentTab">درصدگیری و محاسبات</button>
+      <button type="button" class="tablinks" data-tab="percentTab">درصدگیری</button>
       <button type="button" class="tablinks" data-tab="videoTab">استودیوی ویدئو</button>
       <button type="button" class="tablinks" data-tab="foodTab">مهندسی غذا</button>
       <button type="button" class="tablinks" data-tab="usageGuideTab">راهنمای استفاده</button>
@@ -69,7 +69,7 @@
         <button type="button" class="tablinks dashboard-tool-card" data-tab="editTab"><span class="tool-card-icon pink">✎</span><span class="tool-card-copy"><strong>ویرایش عکس</strong><small>فیلتر، نور، اندازه و چرخش</small></span><span class="card-arrow">←</span></button>
         <button type="button" class="tablinks dashboard-tool-card" data-tab="galleryTab"><span class="tool-card-icon blue">▧</span><span class="tool-card-copy"><strong>گالری تصاویر</strong><small>مدیریت و خروجی گرفتن</small></span><span class="card-arrow">←</span></button>
         <button type="button" class="tablinks dashboard-tool-card" data-tab="convertTab"><span class="tool-card-icon teal">⇄</span><span class="tool-card-copy"><strong>تبدیل واحد</strong><small>تبدیل سریع واحدهای مختلف</small></span><span class="card-arrow">←</span></button>
-        <button type="button" class="tablinks dashboard-tool-card" data-tab="percentTab"><span class="tool-card-icon amber">％</span><span class="tool-card-copy"><strong>محاسبات و درصد</strong><small>درصد، تخفیف و ماشین‌حساب</small></span><span class="card-arrow">←</span></button>
+        <button type="button" class="tablinks dashboard-tool-card" data-tab="percentTab"><span class="tool-card-icon amber">％</span><span class="tool-card-copy"><strong>درصدگیری</strong><small>محاسبه درصد و تغییرات</small></span><span class="card-arrow">←</span></button>
         <button type="button" class="tablinks dashboard-tool-card" data-tab="videoTab"><span class="tool-card-icon violet">▶</span><span class="tool-card-copy"><strong>استودیوی ویدئو</strong><small>برش، تنظیم و ادغام کلیپ</small></span><span class="card-arrow">←</span></button>
         <button type="button" class="tablinks dashboard-tool-card" data-tab="foodTab"><span class="tool-card-icon teal">⚗</span><span class="tool-card-copy"><strong>مهندسی غذا</strong><small>رطوبت، بریکس و موازنه جرم</small></span><span class="card-arrow">←</span></button>
       </div>
@@ -358,7 +358,7 @@
 
     <!-- محاسبات درصدی و مالی -->
     <div id="percentTab" class="tabcontent utility-tab">
-      <h3>درصدگیری و محاسبات کاربردی</h3>
+      <h3>ابزارهای درصدگیری</h3>
       <section class="utility-card">
         <h4>محاسبه درصد</h4>
         <div class="percent-grid">
@@ -380,26 +380,7 @@
         <button type="button" id="percentChangeBtn">محاسبه تغییر درصدی</button>
         <div class="utility-result" id="changeResult" aria-live="polite">درصد افزایش یا کاهش نمایش داده می‌شود.</div>
       </section>
-      <section class="utility-card">
-        <h4>محاسبه تخفیف و مالیات</h4>
-        <div class="percent-grid">
-          <label>قیمت یا مبلغ پایه <input type="number" id="basePrice" placeholder="مثلاً 100000" min="0" step="any"></label>
-          <label>درصد تخفیف <input type="number" id="discountRate" placeholder="مثلاً 15" min="0" max="100" step="any" value="0"></label>
-          <label>درصد مالیات <input type="number" id="taxRate" placeholder="مثلاً 10" min="0" step="any" value="0"></label>
-        </div>
-        <button type="button" id="priceCalcBtn">محاسبه مبلغ نهایی</button>
-        <div class="utility-result" id="priceResult" aria-live="polite">مبلغ تخفیف، مالیات و مبلغ نهایی نمایش داده می‌شود.</div>
-      </section>
-      <section class="utility-card">
-        <h4>ماشین‌حساب ساده</h4>
-        <div class="percent-grid">
-          <label>عدد اول <input type="number" id="calcA" step="any" placeholder="عدد اول"></label>
-          <label>عملگر <select id="calcOperator"><option value="+">جمع +</option><option value="-">تفریق −</option><option value="*">ضرب ×</option><option value="/">تقسیم ÷</option></select></label>
-          <label>عدد دوم <input type="number" id="calcB" step="any" placeholder="عدد دوم"></label>
-        </div>
-        <button type="button" id="basicCalcBtn">محاسبه</button>
-        <div class="utility-result" id="basicCalcResult" aria-live="polite">نتیجه نمایش داده می‌شود.</div>
-      </section>
+      
     </div>
 
 
