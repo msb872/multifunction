@@ -21,8 +21,8 @@
     'نمک موردنیاز: '+fmt(salt)+' کیلوگرم',
     'آب برآوردی: '+fmt(water)+' لیتر',
     'جمع عددی مقادیر: '+fmt(vinegar+salt+water)
-   ].join('\\n');
-   const lines=recipeShareText.split('\\n');
+   ].join('\n');
+   const lines=recipeShareText.split('\n');
    if(water<0) lines.push('هشدار: مقدار آب منفی شده است؛ درصدها یا مبنای محاسبه را بازبینی کنید.');
    lines.push('فرمول سرکه: ('+fmt(tank)+' × '+fmt(acidity)+') ÷ '+fmt(vinegarPurity));
    lines.push('فرمول نمک: ('+fmt(tank)+' × '+fmt(saltTarget)+') ÷ '+fmt(saltPurity));
@@ -40,7 +40,7 @@
  });
  $('recipeSaveBtn')?.addEventListener('click',()=>{
    if(!recipeShareText){window.showToast?.('ابتدا محاسبه مواد اولیه را انجام دهید.');return;}
-   const blob=new Blob(['\\uFEFF'+recipeShareText],{type:'text/plain;charset=utf-8'});
+   const blob=new Blob(['\uFEFF'+recipeShareText],{type:'text/plain;charset=utf-8'});
    const url=URL.createObjectURL(blob),a=document.createElement('a');
    a.href=url;a.download='natije-formulation.txt';a.click();
    setTimeout(()=>URL.revokeObjectURL(url),1000);
